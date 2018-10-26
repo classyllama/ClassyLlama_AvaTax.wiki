@@ -41,8 +41,8 @@ bin/magento cache:flush
 **Important:** Installation must be performed by an experienced Magento developer and these instructions assume that is the case. Installation support can only be provided to developers.
 
 1. Create an `app/code/ClassyLlama/AvaTax` directory in your Magento installation.
-2. Download the latest "Source code" from this page: [https://github.com/classyllama/ClassyLlama\_AvaTax/releases](https://github.com/classyllama/ClassyLlama_AvaTax/releases )
-3. Extract the file and copy the contents of the ClassyLlama\_AvaTax-XXX directory into the `app/code/ClassyLlama/AvaTax` directory.
+2. Download the latest "Source code" from this page: [https://github.com/classyllama/ClassyLlama_AvaTax/releases](https://github.com/classyllama/ClassyLlama_AvaTax/releases )
+3. Extract the file and copy the contents of the ClassyLlama_AvaTax-XXX directory into the `app/code/ClassyLlama/AvaTax` directory.
 4. Make sure the [Avalara AvaTax PHP library](https://github.com/avadev/AvaTax-Calc-SOAP-PHP/tree/v15.5.1.0) is installed as the module depends on it.
 
 ```bash
@@ -126,14 +126,14 @@ Occasionally you may see queue items with a "Queue Status" of "Complete" and a 
 * Magento copies AvaTax tax rates from shopping cart to order.
 * Depending on how the order's payment method is configured, an invoice will either be created at the time of order creation or at some later point. Whenever the invoice is created, Magento will copy the tax values from the order to the invoice. In situations where multiple invoices are created per order, Magento will do the best it can of evenly splitting the tax from the order to the invoices for that order.
 * Once an invoice is created, it gets added to the AvaTax Queue and the invoice information is submitted to the AvaTax API and the tax amount for that new API request is returned to Magento.
-* Magento then compares the tax amount from the new API request to the amount of tax that Magento copied from the order. If the amounts match (most common scenario), then the queue item is set to "Complete" with no message. If the amounts don't match, the queue item is set to "Complete" and a message will be added indicating that the amounts are unbalanced. This is a screenshot of both a balanced and an unbalanced queue item:[[https://github.com/classyllama/ClassyLlama_AvaTax/ClassyLlama_AvaTax.wiki/images/avatax_queue.png|alt=AvaTax Queue]]
-
+* Magento then compares the tax amount from the new API request to the amount of tax that Magento copied from the order. If the amounts match (most common scenario), then the queue item is set to "Complete" with no message. If the amounts don't match, the queue item is set to "Complete" and a message will be added indicating that the amounts are unbalanced. This is a screenshot of both a balanced and an unbalanced queue 
+[[images/avatax_queue.png]]
 These are the most common reasons an invoice or credit memo could become unbalanced:
 
 * Multiple invoices/credit memos are created for an order and there are slight differences in how Magento copies tax from the order vs how AvaTax calculates tax for the invoice/credit memo.
 * Since tax rates and configurations can change, the tax amount of orders can also change from the time the customer checks out and when orders are invoiced.
 
-If an invoice or credit memo is unbalanced, a comment will be added to the order with the same unbalanced information that is present on the "AvaTax Queue" grid "Message" column (this is important since queue records are eventually deleted). This extension adds two tables to the Magento database (specifically the _sales_ database when using [Magento Enterprise's split database mode](http://devdocs.magento.com/guides/v2.1/config-guide/multi-master/multi-master.html)): `avatax_sales_creditmemo` and `avatax_sales_invoice` For reference, here is a screenshot of the `avatax_sales_invoice` table with some example entries: ![](https://www.classyllama.com/wp-content/uploads/2017/03/avatax_sales_invoice.png) These tables are not used for anything, but if you need to generate custom reports on unbalanced amounts, you can use these fields within each:
+If an invoice or credit memo is unbalanced, a comment will be added to the order with the same unbalanced information that is present on the "AvaTax Queue" grid "Message" column (this is important since queue records are eventually deleted). This extension adds two tables to the Magento database (specifically the _sales_ database when using [Magento Enterprise's split database mode](http://devdocs.magento.com/guides/v2.1/config-guide/multi-master/multi-master.html)): `avatax_sales_creditmemo` and `avatax_sales_invoice` For reference, here is a screenshot of the `avatax_sales_invoice` table with some example entries: [[images/avatax_sales_invoice.png]] These tables are not used for anything, but if you need to generate custom reports on unbalanced amounts, you can use these fields within each:
 
 * `parent_id` – This links this row to the sales\_invoice or sales\_creditmemo tables, based on the "entity\_id" field of those tables.
 * `is_unbalanced` – Set to “1” if the record is unbalanced and “0” if the record is balanced.
@@ -158,7 +158,7 @@ The following sections explain how address validation works in the four areas li
 
 ### 8.A — Frontend Checkout
 
-When a guest or a signed in customer proceeds from the **Shipping** step to the **Review & Payment** step, the address they submitted will be sent to AvaTax to be validated. If the configuration setting "Allow User To Choose Original (Invalid) Address" has been set to "Yes", both the Suggested Address and Original Address will be displayed: ![](https://www.classyllama.com/wp-content/uploads/2016/01/address_validation_with_choice.png) If the configuration setting "Allow User To Choose Original (Invalid) Address" has been set to "No", only the valid address will be displayed to the user: ![](https://www.classyllama.com/wp-content/uploads/2016/01/address_validation_without_choice.png)   If a signed in customer is checking out and their address gets validated, the address the customer selected will automatically be set to the suggested address once the customer proceeds to the "Review & Payment" step. If the customer selects the original address, their customer address will be updated to that address. This will happen every time the user selects a different address. If the user submits an address that AvaTax cannot validate, an [error message](https://help.avalara.com/kb/001/Common_Error_Messages_returned_with_GetTax_and_Validate_Requests#Common_Error_Messages) will be displayed to give some indication to the user that their address may be incorrect. This does not disrupt the checkout process: ![](https://www.classyllama.com/wp-content/uploads/2016/01/address_validation_unable_to_validate.png) If the address is already valid or if the address is from a country that is not on the list of "Enabled Countries" for address validation, nothing will be displayed to the user. If the user clicks the "edit your address" or "click here" links in the instructions, they will be navigated back to the "Shipping" step. **Frontend Checkout Caveats**
+When a guest or a signed in customer proceeds from the **Shipping** step to the **Review & Payment** step, the address they submitted will be sent to AvaTax to be validated. If the configuration setting "Allow User To Choose Original (Invalid) Address" has been set to "Yes", both the Suggested Address and Original Address will be displayed: [[images/address_validation_with_choice.png]] If the configuration setting "Allow User To Choose Original (Invalid) Address" has been set to "No", only the valid address will be displayed to the user: [[images/address_validation_without_choice.png]]   If a signed in customer is checking out and their address gets validated, the address the customer selected will automatically be set to the suggested address once the customer proceeds to the "Review & Payment" step. If the customer selects the original address, their customer address will be updated to that address. This will happen every time the user selects a different address. If the user submits an address that AvaTax cannot validate, an [error message](https://help.avalara.com/kb/001/Common_Error_Messages_returned_with_GetTax_and_Validate_Requests#Common_Error_Messages) will be displayed to give some indication to the user that their address may be incorrect. This does not disrupt the checkout process: [[images/address_validation_unable_to_validate.png]] If the address is already valid or if the address is from a country that is not on the list of "Enabled Countries" for address validation, nothing will be displayed to the user. If the user clicks the "edit your address" or "click here" links in the instructions, they will be navigated back to the "Shipping" step. **Frontend Checkout Caveats**
 
 * If a customer selects the suggested address and goes back to the shipping step, the customer address in the database will be validated but the address displayed to the customer will not appear to be validated. If they leave that address selected and proceed to the **Review & Payment** step, they will see no option to "Verify Your Address" and the valid address will already be assigned to the quote.
 * Refreshing the page on the **Review & Payment** step removes the "Verify Your Address" section. The address that was selected before the refresh will be the shipping address on the quote. This also has the effect of negating the first caveat. The user still has the ability to progress to the first step and submit a different address for validation but the address the initially submitted will already be valid so they will not see the "Verify Your Address" section after progressing to the **Review & Payment** step.
@@ -167,15 +167,15 @@ When a guest or a signed in customer proceeds from the **Shipping** step to the
 
 ### 8.B — Frontend Add/Edit Customer Address
 
-When a customer is adding or editing an address tries to save that address, they will be presented with a modal displaying this "Verify Your Address" form: ![](https://www.classyllama.com/wp-content/uploads/2016/01/address_validation_customer_edit_address.png) If the customer clicks the "x" icon, the "edit your address" link, or the "Edit Address" button, the modal will close and the form will not be submitted. If the customer clicks "Save Address" with the suggested address selected, the fields which are highlighted will be updated in the form and the form will be submitted. Otherwise, the original address will be submitted without any modifications to the form fields. If the config field "Allow User To Choose Original (Invalid) Address" is set to "No", and the customer clicks save address, the valid address will be submitted. If the API response returns an error, that error will be displayed to the customer just as it is in the checkout. The customer will then have the option of either editing their address or saving it. If the address is not located inside one of the enabled countries or is already valid, nothing will be displayed to the user and the form will be submitted normally.
+When a customer is adding or editing an address tries to save that address, they will be presented with a modal displaying this "Verify Your Address" form: [[images/address_validation_customer_edit_address.png]] If the customer clicks the "x" icon, the "edit your address" link, or the "Edit Address" button, the modal will close and the form will not be submitted. If the customer clicks "Save Address" with the suggested address selected, the fields which are highlighted will be updated in the form and the form will be submitted. Otherwise, the original address will be submitted without any modifications to the form fields. If the config field "Allow User To Choose Original (Invalid) Address" is set to "No", and the customer clicks save address, the valid address will be submitted. If the API response returns an error, that error will be displayed to the customer just as it is in the checkout. The customer will then have the option of either editing their address or saving it. If the address is not located inside one of the enabled countries or is already valid, nothing will be displayed to the user and the form will be submitted normally.
 
 ### 8.C — Backend Add/Edit Customer Address
 
-Address validation in this area is triggered by clicking the "Validate Address" button at the bottom of an address form: ![](https://www.classyllama.com/wp-content/uploads/2016/01/address_validation_backend_edit_address.png) If the address is already valid, a success message will appear displaying the message "This address is already valid". If the address is not from one of the enabled countries, an error message will appear displaying the message "Address validation is not enabled for the country you selected". After the address has been validated, the suggested address will automatically be selected and the form will be updated. Selecting either address will update the form with that address. Clicking the "edit your address" link will scroll to the top of the page. If the address is unable to be validated (see screenshot below), a message will be displayed indicating the reason why the validation failed (e.g. "An exact street name match could not be found" or "The address number is out of range"). The customer address can be revised by clicking the provided link; saving the customer record at this point will save the address as entered. ![](https://www.classyllama.com/wp-content/uploads/2017/03/Veronica_Costello__Customers__Customers__Magento_Admin_2017-04-26_10-08-51.png)
+Address validation in this area is triggered by clicking the "Validate Address" button at the bottom of an address form: [[images/address_validation_backend_edit_address.png]] If the address is already valid, a success message will appear displaying the message "This address is already valid". If the address is not from one of the enabled countries, an error message will appear displaying the message "Address validation is not enabled for the country you selected". After the address has been validated, the suggested address will automatically be selected and the form will be updated. Selecting either address will update the form with that address. Clicking the "edit your address" link will scroll to the top of the page. If the address is unable to be validated (see screenshot below), a message will be displayed indicating the reason why the validation failed (e.g. "An exact street name match could not be found" or "The address number is out of range"). The customer address can be revised by clicking the provided link; saving the customer record at this point will save the address as entered. [[images/Veronica_Costello__Customers__Customers__Magento_Admin_2017-04-26_10-08-51.png]]
 
 ### 8.D — Backend Order Creation
 
-Address validation in this area is also triggered by clicking the "Validate Address" button of the bottom of the Billing or Shipping Address forms. If "Same As Billing Address" is checked, the "Validate Address" button will not exist below the Shipping Address form. After the "Validate Address" button is clicked, a modal will appear displaying the same form that is displayed in the frontend add/edit customer address area: ![](https://www.classyllama.com/wp-content/uploads/2016/01/address_validation_admin_order_creation.png) If the address is already valid, a success message will appear displaying the message "This address is already valid". If the address is not from one of the enabled countries, an error message will appear displaying the message "Address validation is not enabled for the country you selected". **Backend Checkout Caveats**
+Address validation in this area is also triggered by clicking the "Validate Address" button of the bottom of the Billing or Shipping Address forms. If "Same As Billing Address" is checked, the "Validate Address" button will not exist below the Shipping Address form. After the "Validate Address" button is clicked, a modal will appear displaying the same form that is displayed in the frontend add/edit customer address area: [[images/address_validation_admin_order_creation.png]] If the address is already valid, a success message will appear displaying the message "This address is already valid". If the address is not from one of the enabled countries, an error message will appear displaying the message "Address validation is not enabled for the country you selected". **Backend Checkout Caveats**
 
 * If an admin is editing an existing order and they edit the "Shipping Address" or "Billing Address", form validation is not available. This use case is not supported by this extension.
 
@@ -185,7 +185,7 @@ AvaTax supports calculating VAT tax, assuming you have AvaTax with Global Calcul
 
 ## 10. Magento Order and Invoice Numbers
 
-If you're using AvaTax with a "Tax Mode" of "Estimate Tax & Submit Transactions to AvaTax", when Invoices or Credit Memos get sent to AvaTax, the Invoice/Credit Memo number will be sent in the "Purchase Order No" field and the Magento Order Number will get sent in the "Reference Code" field. See this screenshot of the AvaTax interface for an example of where to find these numbers:![](https://www.classyllama.com/wp-content/uploads/2017/03/avatax_sales_numbers-640x532.png)
+If you're using AvaTax with a "Tax Mode" of "Estimate Tax & Submit Transactions to AvaTax", when Invoices or Credit Memos get sent to AvaTax, the Invoice/Credit Memo number will be sent in the "Purchase Order No" field and the Magento Order Number will get sent in the "Reference Code" field. See this screenshot of the AvaTax interface for an example of where to find these numbers:[[images/avatax_sales_numbers-640x532.png]]
 
 # Pre-Launch Sales Record Cleanup
 
@@ -193,8 +193,8 @@ If you have installed the AvaTax extension in a development/testing environment 
 
 ```sql
 -- Truncate AvaTax tables
-TRUNCATE TABLE `avatax\_queue`;
-TRUNCATE TABLE `avatax\_log`;
+TRUNCATE TABLE `avatax_queue`;
+TRUNCATE TABLE `avatax_log`;
 ```
 
 # Important Notes
@@ -218,7 +218,7 @@ After installing extension, you get an error like `PHP Fatal error: Class 'SoapC
 
 # Release Notes
 
-See this page for release notes: [https://github.com/classyllama/ClassyLlama\_AvaTax/blob/master/CHANGELOG.md](https://github.com/classyllama/ClassyLlama_AvaTax/blob/master/CHANGELOG.md)
+See this page for release notes: [https://github.com/classyllama/ClassyLlama_AvaTax/blob/master/CHANGELOG.md](https://github.com/classyllama/ClassyLlama_AvaTax/blob/master/CHANGELOG.md)
 
 # Troubleshooting
 
@@ -227,18 +227,18 @@ Before contacting support, performing the following steps to increase the extens
 * In the backend, navigate to _STORES > Configuration > SALES > Tax > AvaTax Settings_
 * Scroll down to the _Logging Settings_ section and change the following settings:
     * _Database Log Level_ = Debug
-    * _Database Log Detail_ = Extra ![image](https://www.classyllama.com/wp-content/uploads/2017/03/Configuration__Settings__Stores__Magento_Admin_2017-09-03_20-45-22.png)
+    * _Database Log Detail_ = Extra [[images/Configuration__Settings__Stores__Magento_Admin_2017-09-03_20-45-22.png]]
 
 Reproduce the issue that is being experienced on the site and then retrieve the API request’s details: **Retrieve the API details for the AvaTax call(s)**
 
 * In the backend, navigate to _STORES > AvaTax Logs_
-* Locate the log entry for the SOAP call that matches the test case and click the _View_ link ![image](https://www.classyllama.com/wp-content/uploads/2017/03/AvaTax_Logs__Taxes__Stores__Magento_Admin_2017-09-03_20-48-18.png)
+* Locate the log entry for the SOAP call that matches the test case and click the _View_ link [[images/AvaTax_Logs__Taxes__Stores__Magento_Admin_2017-09-03_20-48-18.png]]
 
 Reviewing the details of the _Request_ and _Result_ sections can reveal errors that may not be presented on the frontend.
 
 * If you are getting no tax results, check for an error such as an expired Avalara account.
-* If the tax results don’t match what is expected, check the address values being sent in the request. ![image](https://www.classyllama.com/wp-content/uploads/2017/03/2017-08-01_130753__Taxes__Stores__Magento_Admin_2017-09-03_20-52-04.png_1423792_2017-09-03_20-58-22.png)
-* Also check the item(s) being sent in the request ![image](https://www.classyllama.com/wp-content/uploads/2017/03/2017-08-01_130753__Taxes__Stores__Magento_Admin_2017-09-03_21-01-04.png)
+* If the tax results don’t match what is expected, check the address values being sent in the request. [[images/2017-08-01_130753__Taxes__Stores__Magento_Admin_2017-09-03_20-52-04.png_1423792_2017-09-03_20-58-22.png]]
+* Also check the item(s) being sent in the request [[images/2017-08-01_130753__Taxes__Stores__Magento_Admin_2017-09-03_21-01-04.png]]
 
 _Note: If this is a production environment, be sure to change the logging settings back to the recommended values to prevent excessive logging._ When requesting support for the extension, including the _Request_ and _Result_ details in the support request may result in a quicker resolution.
 
@@ -267,7 +267,6 @@ DROP TABLE `avatax_queue`;
 DROP TABLE `avatax_log`;
 DROP TABLE `avatax_sales_creditmemo`;
 DROP TABLE `avatax_sales_invoice`;
-```
 
 -- Remove column from Tax Class table
 ALTER TABLE `tax_class` DROP COLUMN `avatax_code`;
