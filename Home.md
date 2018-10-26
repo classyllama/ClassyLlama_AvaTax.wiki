@@ -17,7 +17,7 @@ For support with your AvaTax account, please visit [avalara.com/technical-suppor
 
 ## Versions
 
-This extension supports Magento OpenSource and Commerce version 2.1.x and 2.2.x.
+This extension supports Magento Open Source and Commerce version 2.1.x and 2.2.x.
 
 # Getting Started Guide
 
@@ -128,7 +128,7 @@ Occasionally you may see queue items with a "Queue Status" of "Complete" and a 
 * Magento copies AvaTax tax rates from shopping cart to order.
 * Depending on how the order's payment method is configured, an invoice will either be created at the time of order creation or at some later point. Whenever the invoice is created, Magento will copy the tax values from the order to the invoice. In situations where multiple invoices are created per order, Magento will do the best it can of evenly splitting the tax from the order to the invoices for that order.
 * Once an invoice is created, it gets added to the AvaTax Queue and the invoice information is submitted to the AvaTax API and the tax amount for that new API request is returned to Magento.
-* Magento then compares the tax amount from the new API request to the amount of tax that Magento copied from the order. If the amounts match (most common scenario), then the queue item is set to "Complete" with no message. If the amounts don't match, the queue item is set to "Complete" and a message will be added indicating that the amounts are unbalanced. This is a screenshot of both a balanced and an unbalanced queue  gg
+* Magento then compares the tax amount from the new API request to the amount of tax that Magento copied from the order. If the amounts match (most common scenario), then the queue item is set to "Complete" with no message. If the amounts don't match, the queue item is set to "Complete" and a message will be added indicating that the amounts are unbalanced. This is a screenshot of both a balanced and an unbalanced queue
 [[images/avatax_queue.png]]  
 
 These are the most common reasons an invoice or credit memo could become unbalanced:
@@ -265,7 +265,10 @@ TRUNCATE TABLE `avatax_log`;
 
 ### Problem #1
 
-After installing extension, you get an error like `PHP Fatal error: Class 'SoapClient' not found in /vendor/avalara/avatax/AvaTax/DynamicSoapClient.php on line 21`. 
+After installing extension, you get an error like this:
+```
+PHP Fatal error: Class 'SoapClient' not found in /vendor/avalara/avatax/AvaTax/DynamicSoapClient.php on line 21
+```
 
 Solution: You'll need to install the PHP SoapClient library, per the [prerequisites](#prerequisites) section.
 
