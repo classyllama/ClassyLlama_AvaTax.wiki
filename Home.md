@@ -286,7 +286,7 @@ Before contacting support, performing the following steps to increase the extens
 
 **Increase AvaTax’s Database logging level**
 
-* In the backend, navigate to _STORES > Configuration > SALES > Tax > AvaTax Settings_
+* In the backend, navigate to **STORES > Configuration > SALES > Tax > AvaTax Settings**
 * Scroll down to the _Logging Settings_ section and change the following settings:
     * _Database Log Level_ = Debug
     * _Database Log Detail_ = Extra  
@@ -296,7 +296,7 @@ Reproduce the issue that is being experienced on the site and then retrieve the 
 
 **Retrieve the API details for the AvaTax call(s)**
 
-* In the backend, navigate to _STORES > AvaTax Logs_
+* In the backend, navigate to **STORES > AvaTax Logs**
 * Locate the log entry for the SOAP call that matches the test case and click the _View_ link  
 [[images/AvaTax_Logs__Taxes__Stores__Magento_Admin_2017-09-03_20-48-18.png]]
 
