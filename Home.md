@@ -1,6 +1,8 @@
 # Overview
 
-In Magento, tax calculation typically occurs during checkout but may also happen at other times as well (e.g., shopping cart). This extension will calculate tax via the AvaTax API as soon as the customer submits a postal code, either via the "Estimate Shipping and Tax" form on the cart or via the "Shipping Address" form during the checkout process. When an order is placed, the amount of tax for that order is calculated by AvaTax, but the tax "record" is not immediately recorded in AvaTax. Since Magento supports multiple invoices and multiple credit memos for the same order, orders are not recorded as a whole in AvaTax. Tax amounts are calculated for the order when the customer places the order, but nothing is recorded in AvaTax until a new invoice or credit memo is created. Refer to the eCommerce chart on [this AvaTax documentation page](https://developer.avalara.com/avatax/use-cases/) for a visualization of the process. A cron task runs every five minutes to send invoices and credit memos to AvaTax. The status of each pending item can be found in the AvaTax Queue in **STORES > AvaTax Queue**. The Magento CRON must be configured in order for the extension to work properly. If you're testing the extension in an environment is not configured (such as a development or staging environment), you can manually process they queue by clicking the "Process Queue Now" button on the **STORES > AvaTax Queue** page.
+In Magento, tax calculation typically occurs during checkout but may also happen at other times as well (e.g., shopping cart). This extension will calculate tax via the AvaTax API as soon as the customer submits a postal code, either via the "Estimate Shipping and Tax" form on the cart or via the "Shipping Address" form during the checkout process. When an order is placed, the amount of tax for that order is calculated by AvaTax, but the tax "record" is not immediately recorded in AvaTax. Since Magento supports multiple invoices and multiple credit memos for the same order, orders are not recorded as a whole in AvaTax. Tax amounts are calculated for the order when the customer places the order, but nothing is recorded in AvaTax until a new invoice or credit memo is created. Refer to the eCommerce chart on [this AvaTax documentation page](https://developer.avalara.com/avatax/use-cases/) for a visualization of the process. 
+
+A cron task runs every five minutes to send invoices and credit memos to AvaTax. The status of each pending item can be found in the AvaTax Queue in **STORES > AvaTax Queue**. The Magento CRON must be configured in order for the extension to work properly. If you're testing the extension in an environment is not configured (such as a development or staging environment), you can manually process they queue by clicking the "Process Queue Now" button on the **STORES > AvaTax Queue** page.
 
 ## Support
 
@@ -65,7 +67,9 @@ This extension supports Magento OpenSource and Commerce version 2.1.x and 2.2.x.
 
 ## 3. Product Tax Codes
 
-Many merchants will not need to use product tax codes. Refer to the [AvaTax documentation](https://help.avalara.com/000_AvaTax_Calc/000AvaTaxCalc_User_Guide/051_Select_AvaTax_System_Tax_Codes/Tax_Codes_-_Frequently_Asked_Questions) to learn about tax codes. Consult with your Avalara representative if you are uncertain whether you need to use them. Native Magento has builtin "Tax Classes" (not be confused with AvaTax's "Tax Codes") and it uses those Tax Classes for its internal tax calculation via Tax Rules. If you are using the AvaTax extension for tax calculation then you should not setup Tax Rules, however this extension does use Tax Classes in order to associate Magento products with AvaTax Tax Codes.
+Many merchants will not need to use product tax codes. Refer to the [AvaTax documentation](https://help.avalara.com/000_AvaTax_Calc/000AvaTaxCalc_User_Guide/051_Select_AvaTax_System_Tax_Codes/Tax_Codes_-_Frequently_Asked_Questions) to learn about tax codes. Consult with your Avalara representative if you are uncertain whether you need to use them. 
+
+Native Magento has builtin "Tax Classes" (not be confused with AvaTax's "Tax Codes") and it uses those Tax Classes for its internal tax calculation via Tax Rules. If you are using the AvaTax extension for tax calculation then you should not setup Tax Rules, however this extension does use Tax Classes in order to associate Magento products with AvaTax Tax Codes.
 
 1. In the Magento admin, go to **STORES > Product Tax Classes**.
     1. Click the "Create New Tax Class" button.
@@ -107,7 +111,11 @@ Many merchants will not need to use Customer Usage Type. Unless you have custome
 
 ## 6. AvaTax Queue
 
-The AvaTax Queue functionality only works when **Tax Mode** is set to **Estimate Tax & Submit Transactions to AvaTax. **The following section assumes that AvaTax queueing is enabled. To view the AvaTax Queue, in the Magento admin, go to **STORES > AvaTax Queue**. When invoices and credit memos are created in Magento, new records are added to the AvaTax Queue with a "pending" status. If a CRON job is properly configured, then every 5 minutes, all pending records will be submitted to AvaTax with a "Document Type" of "Sales Invoice" or "Return Invoice", depending on whether the record is a Magento invoice or credit memo (respectively). If there are errors submitting the record, Magento will attempt to resend the record for the number of times configured in the **Max Queue Retry Attempts **field. If you are in a development or staging environment and don't have a CRON job setup, you can manually send queued records to AvaTax using the "Process Queue Now" button on the **STORES > AvaTax Queue **page.
+The AvaTax Queue functionality only works when **Tax Mode** is set to **Estimate Tax & Submit Transactions to AvaTax. **The following section assumes that AvaTax queueing is enabled. To view the AvaTax Queue, in the Magento admin, go to **STORES > AvaTax Queue**. 
+
+When invoices and credit memos are created in Magento, new records are added to the AvaTax Queue with a "pending" status. If a CRON job is properly configured, then every 5 minutes, all pending records will be submitted to AvaTax with a "Document Type" of "Sales Invoice" or "Return Invoice", depending on whether the record is a Magento invoice or credit memo (respectively). If there are errors submitting the record, Magento will attempt to resend the record for the number of times configured in the **Max Queue Retry Attempts **field. 
+
+If you are in a development or staging environment and don't have a CRON job setup, you can manually send queued records to AvaTax using the "Process Queue Now" button on the **STORES > AvaTax Queue **page.
 
 ### 6.i — Unbalanced Queue Items
 
@@ -120,26 +128,35 @@ Occasionally you may see queue items with a "Queue Status" of "Complete" and a 
 * Magento copies AvaTax tax rates from shopping cart to order.
 * Depending on how the order's payment method is configured, an invoice will either be created at the time of order creation or at some later point. Whenever the invoice is created, Magento will copy the tax values from the order to the invoice. In situations where multiple invoices are created per order, Magento will do the best it can of evenly splitting the tax from the order to the invoices for that order.
 * Once an invoice is created, it gets added to the AvaTax Queue and the invoice information is submitted to the AvaTax API and the tax amount for that new API request is returned to Magento.
-* Magento then compares the tax amount from the new API request to the amount of tax that Magento copied from the order. If the amounts match (most common scenario), then the queue item is set to "Complete" with no message. If the amounts don't match, the queue item is set to "Complete" and a message will be added indicating that the amounts are unbalanced. This is a screenshot of both a balanced and an unbalanced queue  
+* Magento then compares the tax amount from the new API request to the amount of tax that Magento copied from the order. If the amounts match (most common scenario), then the queue item is set to "Complete" with no message. If the amounts don't match, the queue item is set to "Complete" and a message will be added indicating that the amounts are unbalanced. This is a screenshot of both a balanced and an unbalanced queue  gg
 [[images/avatax_queue.png]]  
+
 These are the most common reasons an invoice or credit memo could become unbalanced:
 
 * Multiple invoices/credit memos are created for an order and there are slight differences in how Magento copies tax from the order vs how AvaTax calculates tax for the invoice/credit memo.
 * Since tax rates and configurations can change, the tax amount of orders can also change from the time the customer checks out and when orders are invoiced.
 
-If an invoice or credit memo is unbalanced, a comment will be added to the order with the same unbalanced information that is present on the "AvaTax Queue" grid "Message" column (this is important since queue records are eventually deleted). This extension adds two tables to the Magento database (specifically the _sales_ database when using [Magento Enterprise's split database mode](http://devdocs.magento.com/guides/v2.1/config-guide/multi-master/multi-master.html)): `avatax_sales_creditmemo` and `avatax_sales_invoice` For reference, here is a screenshot of the `avatax_sales_invoice` table with some example entries:  
+If an invoice or credit memo is unbalanced, a comment will be added to the order with the same unbalanced information that is present on the "AvaTax Queue" grid "Message" column (this is important since queue records are eventually deleted). This extension adds two tables to the Magento database (specifically the _sales_ database when using [Magento Enterprise's split database mode](http://devdocs.magento.com/guides/v2.1/config-guide/multi-master/multi-master.html)): `avatax_sales_creditmemo` and `avatax_sales_invoice` 
+
+For reference, here is a screenshot of the `avatax_sales_invoice` table with some example entries:  
+
 [[images/avatax_sales_invoice.png]]  
+
 These tables are not used for anything, but if you need to generate custom reports on unbalanced amounts, you can use these fields within each:
 
 * `parent_id` – This links this row to the sales\_invoice or sales\_creditmemo tables, based on the "entity\_id" field of those tables.
 * `is_unbalanced` – Set to “1” if the record is unbalanced and “0” if the record is balanced.
 * `base_avatax_tax_amount` – The amount of tax that AvaTax calculated for the invoice or credit memo.
 
-Note: An entry is not made in these tables for an invoice or credit memo until it has been submitted to AvaTax. Note: Prior to version 0.4.0 of this extension, two fields (avatax\_is\_unbalanced and base\_avatax\_tax\_amount) were added to the sales\_invoice and sales\_creditmemo tables that tracked this information. Per the [0.4.0 release notes](https://github.com/classyllama/ClassyLlama_AvaTax/releases/tag/0.4.0), if a merchant upgrades to 0.4.0, the columns on those tables will be migrated to the avatax\_sales\_invoice and avatax\_sales\_creditmemo tables mentioned above.
+Note: An entry is not made in these tables for an invoice or credit memo until it has been submitted to AvaTax. 
+
+Note: Prior to version 0.4.0 of this extension, two fields (avatax\_is\_unbalanced and base\_avatax\_tax\_amount) were added to the sales\_invoice and sales\_creditmemo tables that tracked this information. Per the [0.4.0 release notes](https://github.com/classyllama/ClassyLlama_AvaTax/releases/tag/0.4.0), if a merchant upgrades to 0.4.0, the columns on those tables will be migrated to the avatax\_sales\_invoice and avatax\_sales\_creditmemo tables mentioned above.
 
 ## 7. AvaTax Logging
 
-The logging functionality built into this extension is for debugging purposes. If you are experiencing issues with this extension, you can review the logs to see if they provide any details about the issues you are experiencing. This extension can log information in two locations: In files (in the var/log/ directory) and/or in the database (in **STORES > AvaTax Logs**), depending on the logging settings you have configured in **STORES > Settings > Configuration > SALES > Tax > AvaTax Settings > Logging Settings**.
+The logging functionality built into this extension is for debugging purposes. If you are experiencing issues with this extension, you can review the logs to see if they provide any details about the issues you are experiencing. 
+
+This extension can log information in two locations: In files (in the var/log/ directory) and/or in the database (in **STORES > AvaTax Logs**), depending on the logging settings you have configured in **STORES > Settings > Configuration > SALES > Tax > AvaTax Settings > Logging Settings**.
 
 ## 8. Address Validation
 
@@ -154,13 +171,27 @@ The following sections explain how address validation works in the four areas li
 
 ### 8.i — Frontend Checkout
 
-When a guest or a signed in customer proceeds from the **Shipping** step to the **Review & Payment** step, the address they submitted will be sent to AvaTax to be validated. If the configuration setting "Allow User To Choose Original (Invalid) Address" has been set to "Yes", both the Suggested Address and Original Address will be displayed:  
+When a guest or a signed in customer proceeds from the **Shipping** step to the **Review & Payment** step, the address they submitted will be sent to AvaTax to be validated. 
+
+If the configuration setting "Allow User To Choose Original (Invalid) Address" has been set to "Yes", both the Suggested Address and Original Address will be displayed:  
+
 [[images/address_validation_with_choice.png]]  
+
 If the configuration setting "Allow User To Choose Original (Invalid) Address" has been set to "No", only the valid address will be displayed to the user:  
+
 [[images/address_validation_without_choice.png]]  
-If a signed in customer is checking out and their address gets validated, the address the customer selected will automatically be set to the suggested address once the customer proceeds to the "Review & Payment" step. If the customer selects the original address, their customer address will be updated to that address. This will happen every time the user selects a different address. If the user submits an address that AvaTax cannot validate, an [error message](https://help.avalara.com/kb/001/Common_Error_Messages_returned_with_GetTax_and_Validate_Requests#Common_Error_Messages) will be displayed to give some indication to the user that their address may be incorrect. This does not disrupt the checkout process:  
-[[images/address_validation_unable_to_validate.png]]  
-If the address is already valid or if the address is from a country that is not on the list of "Enabled Countries" for address validation, nothing will be displayed to the user. If the user clicks the "edit your address" or "click here" links in the instructions, they will be navigated back to the "Shipping" step. **Frontend Checkout Caveats**
+
+If a signed in customer is checking out and their address gets validated, the address the customer selected will automatically be set to the suggested address once the customer proceeds to the "Review & Payment" step. If the customer selects the original address, their customer address will be updated to that address. This will happen every time the user selects a different address. 
+
+If the user submits an address that AvaTax cannot validate, an [error message](https://help.avalara.com/kb/001/Common_Error_Messages_returned_with_GetTax_and_Validate_Requests#Common_Error_Messages) will be displayed to give some indication to the user that their address may be incorrect. This does not disrupt the checkout process:  
+
+[[images/address_validation_unable_to_validate.png]] 
+ 
+If the address is already valid or if the address is from a country that is not on the list of "Enabled Countries" for address validation, nothing will be displayed to the user. 
+
+If the user clicks the "edit your address" or "click here" links in the instructions, they will be navigated back to the "Shipping" step. 
+
+**Frontend Checkout Caveats**
 
 * If a customer selects the suggested address and goes back to the shipping step, the customer address in the database will be validated but the address displayed to the customer will not appear to be validated. If they leave that address selected and proceed to the **Review & Payment** step, they will see no option to "Verify Your Address" and the valid address will already be assigned to the quote.
 * Refreshing the page on the **Review & Payment** step removes the "Verify Your Address" section. The address that was selected before the refresh will be the shipping address on the quote. This also has the effect of negating the first caveat. The user still has the ability to progress to the first step and submit a different address for validation but the address the initially submitted will already be valid so they will not see the "Verify Your Address" section after progressing to the **Review & Payment** step.
@@ -170,30 +201,45 @@ If the address is already valid or if the address is from a country that is not 
 ### 8.ii — Frontend Add/Edit Customer Address
 
 When a customer is adding or editing an address tries to save that address, they will be presented with a modal displaying this "Verify Your Address" form:  
+
 [[images/address_validation_customer_edit_address.png]]  
+
 If the customer clicks the "x" icon, the "edit your address" link, or the "Edit Address" button, the modal will close and the form will not be submitted. If the customer clicks "Save Address" with the suggested address selected, the fields which are highlighted will be updated in the form and the form will be submitted. Otherwise, the original address will be submitted without any modifications to the form fields. If the config field "Allow User To Choose Original (Invalid) Address" is set to "No", and the customer clicks save address, the valid address will be submitted. If the API response returns an error, that error will be displayed to the customer just as it is in the checkout. The customer will then have the option of either editing their address or saving it. If the address is not located inside one of the enabled countries or is already valid, nothing will be displayed to the user and the form will be submitted normally.
 
 ### 8.iii — Backend Add/Edit Customer Address
 
 Address validation in this area is triggered by clicking the "Validate Address" button at the bottom of an address form: 
+
 [[images/address_validation_backend_edit_address.png]]  
-If the address is already valid, a success message will appear displaying the message "This address is already valid". If the address is not from one of the enabled countries, an error message will appear displaying the message "Address validation is not enabled for the country you selected". After the address has been validated, the suggested address will automatically be selected and the form will be updated. Selecting either address will update the form with that address. Clicking the "edit your address" link will scroll to the top of the page. If the address is unable to be validated (see screenshot below), a message will be displayed indicating the reason why the validation failed (e.g. "An exact street name match could not be found" or "The address number is out of range"). The customer address can be revised by clicking the provided link; saving the customer record at this point will save the address as entered.  
+
+If the address is already valid, a success message will appear displaying the message "This address is already valid". If the address is not from one of the enabled countries, an error message will appear displaying the message "Address validation is not enabled for the country you selected". After the address has been validated, the suggested address will automatically be selected and the form will be updated. Selecting either address will update the form with that address. Clicking the "edit your address" link will scroll to the top of the page. 
+
+If the address is unable to be validated (see screenshot below), a message will be displayed indicating the reason why the validation failed (e.g. "An exact street name match could not be found" or "The address number is out of range"). The customer address can be revised by clicking the provided link; saving the customer record at this point will save the address as entered.  
+
 [[images/Veronica_Costello__Customers__Customers__Magento_Admin_2017-04-26_10-08-51.png]]
 
 ### 8.iv — Backend Order Creation
 
-Address validation in this area is also triggered by clicking the "Validate Address" button of the bottom of the Billing or Shipping Address forms. If "Same As Billing Address" is checked, the "Validate Address" button will not exist below the Shipping Address form. After the "Validate Address" button is clicked, a modal will appear displaying the same form that is displayed in the frontend add/edit customer address area:  [[images/address_validation_admin_order_creation.png]]  
-If the address is already valid, a success message will appear displaying the message "This address is already valid". If the address is not from one of the enabled countries, an error message will appear displaying the message "Address validation is not enabled for the country you selected". **Backend Checkout Caveats**
+Address validation in this area is also triggered by clicking the "Validate Address" button of the bottom of the Billing or Shipping Address forms. If "Same As Billing Address" is checked, the "Validate Address" button will not exist below the Shipping Address form. After the "Validate Address" button is clicked, a modal will appear displaying the same form that is displayed in the frontend add/edit customer address area:  
+
+[[images/address_validation_admin_order_creation.png]]  
+
+If the address is already valid, a success message will appear displaying the message "This address is already valid". If the address is not from one of the enabled countries, an error message will appear displaying the message "Address validation is not enabled for the country you selected". 
+
+**Backend Checkout Caveats**
 
 * If an admin is editing an existing order and they edit the "Shipping Address" or "Billing Address", form validation is not available. This use case is not supported by this extension.
 
 ## 9. VAT Tax
 
-AvaTax supports calculating VAT tax, assuming you have AvaTax with Global Calculation. If a customer places an order in a jurisdiction with VAT taxing, then this extension will calculate the appropriate amount of tax to charge. However this extension only calculates tax once a customer has provided their postal code, either via the "Estimate Shipping and Tax" section on the cart or by providing their shipping address in the checkout process. Since many VAT taxing jurisdictions require that VAT tax must be displayed anywhere product prices are displayed, you must use Magento's native tax calculation to handle tax calculation in the catalog (product listing, product detail, search, etc) and then AvaTax will take over the calculation once the customer has provided a postal code. If you need to display product prices including VAT tax, you should follow the steps in the [Magento documentation](http://docs.magento.com/m2/ce/user_guide/tax/vat-validation-configure.html) to configure your site to charge VAT tax. Once you have done that, Magento's native tax calculation will be used until the user has provided a postal code, at which point AvaTax will be used to determine VAT tax calculation.
+AvaTax supports calculating VAT tax, assuming you have AvaTax with Global Calculation. If a customer places an order in a jurisdiction with VAT taxing, then this extension will calculate the appropriate amount of tax to charge. However this extension only calculates tax once a customer has provided their postal code, either via the "Estimate Shipping and Tax" section on the cart or by providing their shipping address in the checkout process. Since many VAT taxing jurisdictions require that VAT tax must be displayed anywhere product prices are displayed, you must use Magento's native tax calculation to handle tax calculation in the catalog (product listing, product detail, search, etc) and then AvaTax will take over the calculation once the customer has provided a postal code. 
+
+If you need to display product prices including VAT tax, you should follow the steps in the [Magento documentation](http://docs.magento.com/m2/ce/user_guide/tax/vat-validation-configure.html) to configure your site to charge VAT tax. Once you have done that, Magento's native tax calculation will be used until the user has provided a postal code, at which point AvaTax will be used to determine VAT tax calculation.
 
 ## 10. Magento Order and Invoice Numbers
 
-If you're using AvaTax with a "Tax Mode" of "Estimate Tax & Submit Transactions to AvaTax", when Invoices or Credit Memos get sent to AvaTax, the Invoice/Credit Memo number will be sent in the "Purchase Order No" field and the Magento Order Number will get sent in the "Reference Code" field. See this screenshot of the AvaTax interface for an example of where to find these numbers:  
+If you're using AvaTax with a "Tax Mode" of "Estimate Tax & Submit Transactions to AvaTax", when Invoices or Credit Memos get sent to AvaTax, the Invoice/Credit Memo number will be sent in the "Purchase Order No" field and the Magento Order Number will get sent in the "Reference Code" field. See this screenshot of the AvaTax interface for an example of where to find these numbers: 
+ 
 [[images/avatax_sales_numbers.png]]
 
 # Pre-Launch Sales Record Cleanup
@@ -219,7 +265,9 @@ TRUNCATE TABLE `avatax_log`;
 
 ### Problem #1
 
-After installing extension, you get an error like `PHP Fatal error: Class 'SoapClient' not found in /vendor/avalara/avatax/AvaTax/DynamicSoapClient.php on line 21`. Solution: You'll need to install the PHP SoapClient library, per the [prerequisites](#prerequisites) section.
+After installing extension, you get an error like `PHP Fatal error: Class 'SoapClient' not found in /vendor/avalara/avatax/AvaTax/DynamicSoapClient.php on line 21`. 
+
+Solution: You'll need to install the PHP SoapClient library, per the [prerequisites](#prerequisites) section.
 
 # Known Issues
 
@@ -231,7 +279,9 @@ See this page for release notes: [https://github.com/classyllama/ClassyLlama_Ava
 
 # Troubleshooting
 
-Before contacting support, performing the following steps to increase the extension’s logging level and review the logged details of an API request may reveal what the underlying issue is; and if not, may still provide helpful information for troubleshooting: **Increase AvaTax’s Database logging level**
+Before contacting support, performing the following steps to increase the extension’s logging level and review the logged details of an API request may reveal what the underlying issue is; and if not, may still provide helpful information for troubleshooting: 
+
+**Increase AvaTax’s Database logging level**
 
 * In the backend, navigate to _STORES > Configuration > SALES > Tax > AvaTax Settings_
 * Scroll down to the _Logging Settings_ section and change the following settings:
@@ -239,7 +289,9 @@ Before contacting support, performing the following steps to increase the extens
     * _Database Log Detail_ = Extra  
 [[images/Configuration__Settings__Stores__Magento_Admin_2017-09-03_20-45-22.png]]
 
-Reproduce the issue that is being experienced on the site and then retrieve the API request’s details: **Retrieve the API details for the AvaTax call(s)**
+Reproduce the issue that is being experienced on the site and then retrieve the API request’s details: 
+
+**Retrieve the API details for the AvaTax call(s)**
 
 * In the backend, navigate to _STORES > AvaTax Logs_
 * Locate the log entry for the SOAP call that matches the test case and click the _View_ link  
@@ -248,11 +300,14 @@ Reproduce the issue that is being experienced on the site and then retrieve the 
 Reviewing the details of the _Request_ and _Result_ sections can reveal errors that may not be presented on the frontend.
 
 * If you are getting no tax results, check for an error such as an expired Avalara account.
-* If the tax results don’t match what is expected, check the address values being sent in the request.  [[images/2017-08-01_130753__Taxes__Stores__Magento_Admin_2017-09-03_20-52-04.png_1423792_2017-09-03_20-58-22.png]]  
+* If the tax results don’t match what is expected, check the address values being sent in the request.  
+[[images/2017-08-01_130753__Taxes__Stores__Magento_Admin_2017-09-03_20-52-04.png_1423792_2017-09-03_20-58-22.png]]  
 * Also check the item(s) being sent in the request   
 [[images/2017-08-01_130753__Taxes__Stores__Magento_Admin_2017-09-03_21-01-04.png]]  
 
-_Note: If this is a production environment, be sure to change the logging settings back to the recommended values to prevent excessive logging._ When requesting support for the extension, including the _Request_ and _Result_ details in the support request may result in a quicker resolution.
+_Note: If this is a production environment, be sure to change the logging settings back to the recommended values to prevent excessive logging._ 
+
+When requesting support for the extension, including the _Request_ and _Result_ details in the support request may result in a quicker resolution.
 
 # Uninstall Extension
 
