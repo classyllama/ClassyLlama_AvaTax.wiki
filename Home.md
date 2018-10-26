@@ -111,11 +111,11 @@ Many merchants will not need to use Customer Usage Type. Unless you have custome
 
 ## 6. AvaTax Queue
 
-The AvaTax Queue functionality only works when **Tax Mode** is set to **Estimate Tax & Submit Transactions to AvaTax. **The following section assumes that AvaTax queueing is enabled. To view the AvaTax Queue, in the Magento admin, go to **STORES > AvaTax Queue**. 
+The AvaTax Queue functionality only works when **Tax Mode** is set to **Estimate Tax & Submit Transactions to AvaTax.** The following section assumes that AvaTax queueing is enabled. To view the AvaTax Queue, in the Magento admin, go to **STORES > AvaTax Queue**. 
 
-When invoices and credit memos are created in Magento, new records are added to the AvaTax Queue with a "pending" status. If a CRON job is properly configured, then every 5 minutes, all pending records will be submitted to AvaTax with a "Document Type" of "Sales Invoice" or "Return Invoice", depending on whether the record is a Magento invoice or credit memo (respectively). If there are errors submitting the record, Magento will attempt to resend the record for the number of times configured in the **Max Queue Retry Attempts **field. 
+When invoices and credit memos are created in Magento, new records are added to the AvaTax Queue with a "pending" status. If a CRON job is properly configured, then every 5 minutes, all pending records will be submitted to AvaTax with a "Document Type" of "Sales Invoice" or "Return Invoice", depending on whether the record is a Magento invoice or credit memo (respectively). If there are errors submitting the record, Magento will attempt to resend the record for the number of times configured in the **Max Queue Retry Attempts** field. 
 
-If you are in a development or staging environment and don't have a CRON job setup, you can manually send queued records to AvaTax using the "Process Queue Now" button on the **STORES > AvaTax Queue **page.
+If you are in a development or staging environment and don't have a CRON job setup, you can manually send queued records to AvaTax using the "Process Queue Now" button on the **STORES > AvaTax Queue** page.
 
 ### 6.i — Unbalanced Queue Items
 
