@@ -23,7 +23,7 @@ This extension supports Magento Open Source and Commerce version 2.1.x and 2.2.x
 
 ## 1. Installation
 
-### 1.i — Install using Composer
+### 1.A — Install using Composer
 
 **Important:** Installation must be performed by an experienced Magento developer and these instructions assume that is the case. Installation support can only be provided to developers.
 
@@ -36,7 +36,7 @@ This extension supports Magento Open Source and Commerce version 2.1.x and 2.2.x
     ```
 2. If you are deploying the extension to a production environment, follow the [devdocs.magento.com deployment instructions](http://devdocs.magento.com/guides/v2.0/howdoi/deploy/deploy-to-prod.html#deploy-prod)
 
-### 1.ii — Install by copying files
+### 1.B — Install by copying files
 
 **Important:** Installation must be performed by an experienced Magento developer and these instructions assume that is the case. Installation support can only be provided to developers.
 
@@ -117,7 +117,7 @@ When invoices and credit memos are created in Magento, new records are added to 
 
 If you are in a development or staging environment and don't have a CRON job setup, you can manually send queued records to AvaTax using the "Process Queue Now" button on the **STORES > AvaTax Queue** page.
 
-### 6.i — Unbalanced Queue Items
+### 6.A — Unbalanced Queue Items
 
 Occasionally you may see queue items with a "Queue Status" of "Complete" and a "Message" of something like "Unbalanced Response - Collected: 11.8400, AvaTax Actual: 11.86". In order to understand what an unbalanced queue item is, you need to understand the Magento/AvaTax tax calculation workflow (the example is for an invoice, but same thing applies to credit memos):
 
@@ -169,7 +169,7 @@ This extension implements address validation in nearly every area where an addr
 
 The following sections explain how address validation works in the four areas listed above. Note: Address validation is not enabled for virtual orders (orders where only a billing address is required).
 
-### 8.i — Frontend Checkout
+### 8.A — Frontend Checkout
 
 When a guest or a signed in customer proceeds from the **Shipping** step to the **Review & Payment** step, the address they submitted will be sent to AvaTax to be validated. 
 
@@ -198,7 +198,7 @@ If the user clicks the "edit your address" or "click here" links in the instruct
 * New addresses created by a signed in customer will not be validated until they progress from the **Shipping** step to the **Review & Payment** step.
 * Address validation for multi-address checkout is not available.
 
-### 8.ii — Frontend Add/Edit Customer Address
+### 8.B — Frontend Add/Edit Customer Address
 
 When a customer is adding or editing an address tries to save that address, they will be presented with a modal displaying this "Verify Your Address" form:  
 
@@ -206,7 +206,7 @@ When a customer is adding or editing an address tries to save that address, they
 
 If the customer clicks the "x" icon, the "edit your address" link, or the "Edit Address" button, the modal will close and the form will not be submitted. If the customer clicks "Save Address" with the suggested address selected, the fields which are highlighted will be updated in the form and the form will be submitted. Otherwise, the original address will be submitted without any modifications to the form fields. If the config field "Allow User To Choose Original (Invalid) Address" is set to "No", and the customer clicks save address, the valid address will be submitted. If the API response returns an error, that error will be displayed to the customer just as it is in the checkout. The customer will then have the option of either editing their address or saving it. If the address is not located inside one of the enabled countries or is already valid, nothing will be displayed to the user and the form will be submitted normally.
 
-### 8.iii — Backend Add/Edit Customer Address
+### 8.C — Backend Add/Edit Customer Address
 
 Address validation in this area is triggered by clicking the "Validate Address" button at the bottom of an address form: 
 
@@ -218,7 +218,7 @@ If the address is unable to be validated (see screenshot below), a message will 
 
 [[images/Veronica_Costello__Customers__Customers__Magento_Admin_2017-04-26_10-08-51.png]]
 
-### 8.iv — Backend Order Creation
+### 8.D — Backend Order Creation
 
 Address validation in this area is also triggered by clicking the "Validate Address" button of the bottom of the Billing or Shipping Address forms. If "Same As Billing Address" is checked, the "Validate Address" button will not exist below the Shipping Address form. After the "Validate Address" button is clicked, a modal will appear displaying the same form that is displayed in the frontend add/edit customer address area:  
 
