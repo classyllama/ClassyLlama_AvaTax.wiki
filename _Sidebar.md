@@ -19,7 +19,7 @@
     3. [Backend Add/Edit Customer Address](#8iii--backend-add-edit-customer-address)
     4. [Backend Order Creation](#8iv--backend-order-creation)
 9. [VAT Tax](#9-vat-tax)  
-10 [Magento Order and Invoice Numbers](#10-sales-numbers)
+10. [Magento Order and Invoice Numbers](#10-sales-numbers)
 
 [Pre-Launch Sales Record Cleanup](#database-cleanup)  
 [Important Notes](#important-notes)  
