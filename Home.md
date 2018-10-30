@@ -109,6 +109,8 @@ Many merchants will not need to use Customer Usage Type. Unless you have custome
     3. Select the appropriate Customer Group from the "Group" dropdown.
 4. Now, when this customer places an order, the associated Customer Usage Type will be sent to the AvaTax API in the "CustomerUsageType" field.
 
+If you are utilizing customer groups in a way that mixes taxable and tax exempt customers within the same group(s), then you would need to consider custom development to accommodate exempting specific customers from sales tax. A possible solution is the introduction of a plugin for the _\ClassyLlama\AvaTax\Helper\TaxClass::getAvataxTaxCodeForCustomer_ method that could read the value of a custom attribute for a customer and replace the CustomerUsageType for the customer’s assigned customer group with the appropriate value (e.g. ‘F’ = Religious/Education) to achieve tax exempt status for the lookup.
+
 ## 6. AvaTax Queue
 
 The AvaTax Queue functionality only works when **Tax Mode** is set to **Estimate Tax & Submit Transactions to AvaTax.** The following section assumes that AvaTax queueing is enabled. To view the AvaTax Queue, in the Magento admin, go to **STORES > AvaTax Queue**. 
