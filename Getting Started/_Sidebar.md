@@ -1,4 +1,4 @@
-### Table of Contents
+# Table of Contents
 
 - [Getting Started Guide](#getting-started-guide)  
   - [Installation](#1-installation)
