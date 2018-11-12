@@ -1,3 +1,14 @@
+# Table Of Contents
+
+- [Overview](#overview)
+- [Configuration](#configuration)
+  * [Shipping Method Mapping](#shipping-method-mapping)
+- [Cross Border Class Management](#cross-border-class-management)
+  * [Basic Steps to Setup Cross Border Classes](#basic-steps-to-setup-cross-border-classes)
+  * [Example Cross Border Class - HS Code](#example-cross-border-class---hs-code)
+  * [Example Cross Border Class - Unit of Measure](#example-cross-border-class---unit-of-measure)
+- [Seller is Importer of Record Override](#seller-is-importer-of-record-override)
+
 # Overview
 
 This AvaTax connector for Magento provides a set of features to support Customs Duty and Import Tax (hereafter referred to as CDIT). These features include:
