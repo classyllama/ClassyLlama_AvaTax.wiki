@@ -16,8 +16,6 @@ In Magento, tax calculation typically occurs during checkout but may also happen
 
 A cron task runs every five minutes to send invoices and credit memos to AvaTax. The status of each pending item can be found in the AvaTax Queue in `Stores > AvaTax Queue`. The Magento CRON must be configured in order for the extension to work properly. If you're testing the extension in an environment is not configured (such as a development or staging environment), you can manually process they queue by clicking the **Process Queue Now** button on the `Stores > AvaTax Queue` page.
 
-
-
 # Product Tax Codes
 
 Many merchants will not need to use product tax codes. Refer to the [AvaTax documentation](https://help.avalara.com/000_AvaTax_Calc/000AvaTaxCalc_User_Guide/051_Select_AvaTax_System_Tax_Codes/Tax_Codes_-_Frequently_Asked_Questions) to learn about tax codes. Consult with your Avalara representative if you are uncertain whether you need to use them. 
@@ -34,7 +32,7 @@ Native Magento has builtin **Tax Classes** (not be confused with AvaTax's **Tax 
 3. Now, when this product is sent to the AvaTax API, the associated **AvaTax Tax Code** will be sent in the **TaxCode** field.
 4. Follow the steps above for all of the AvaTax Tax Codes that you want to use in Magento.
 
-# Use UPC Attribute as Item Code
+# Use UPC Attribute as Item Code
 
 AvaTax has support for using a UPC as a Item Code, although this is only relevant for certain product categories (apparel, etc). To send UPC codes as Item Code, follow these steps:
 
