@@ -3,7 +3,7 @@
 - [Overview](#overview)
 - [Product Tax Codes](#product-tax-codes)
 - [Use UPC Attribute as Item Code](#use-upc-attribute-as-item-code)
-- [Customer Usage Type (or Entity Use Code)](#customer-usage-type--or-entity-use-code-)
+- [Customer Usage Type (or Entity Use Code)](#customer-usage-type-or-entity-use-code)
 - [AvaTax Queue](#avatax-queue)
   * [Unbalanced Queue Items](#unbalanced-queue-items)
 - [AvaTax Logging](#avatax-logging)
