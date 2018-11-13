@@ -121,5 +121,5 @@ If you need to display product prices including VAT tax, you should follow the s
 
 If you're using AvaTax with a **Tax Mode** of **Estimate Tax & Submit Transactions to AvaTax**, when Invoices or Credit Memos get sent to AvaTax, the Invoice/Credit Memo number will be sent in the **Purchase Order No** field and the Magento Order Number will get sent in the **Reference Code** field. See this screenshot of the AvaTax interface for an example of where to find these numbers: 
 
-[[../images/avatax_sales_numbers.png]]
+[[images/avatax_sales_numbers.png]]
 
