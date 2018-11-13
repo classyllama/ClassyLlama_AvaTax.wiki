@@ -8,5 +8,5 @@ This documentation covers the functionality contained in the Magento 2 AvaTax ex
   - [Sales Tax](./Sales-Tax)
   - [Address Validation](./Address-Validation)
   - [Customs, Duty & Import Tax (CDIT)](./Customs-Duty-and-Import-Tax)
-  - Document Management (Tax Exemptions)
+  - [Document Management (Tax Exemptions)](./Document-Management)
 
