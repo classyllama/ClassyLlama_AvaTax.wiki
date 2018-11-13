@@ -15,6 +15,8 @@ This AvaTax connector for Magento provides a set of features to support Document
 - Adding & Removing Tax Exemption Documents for customers
 - Adding Tax Exemption Documents during checkout
 
+When a **Tax Exemption** is applied to a customer's account, tax is automatically removed from their cart when shipping to that Exemption's region.
+
 # Configuration
 
 In order to utilize Document Management, you must first enable it. Document Management configuration options are located under `Stores > Configuration > Sales > Tax > AvaTax - Document Management`.
