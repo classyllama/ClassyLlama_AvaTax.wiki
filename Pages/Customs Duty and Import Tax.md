@@ -46,24 +46,11 @@ Magento utilizes **Cross Border Classes** by comparing the **Cross Border Type**
 
 Let's assume a customer is purchasing a V-Neck sweater. This V-Neck sweater, when shipped to Canada, should have an HS Code of 6109900090. To achieve this, we must do the following:
 
-1. Create a Cross Border Type. For demonstration purposes, we created a Cross Border Type of "Vneck"
-2. Create a Cross Border Class. This class will specify a destination country of CA, a Cross Border Type of "Vneck", and an HS code of 6109900090
-3. Modify our Magento product, "V-Neck Sweater", to have a Cross Border Type of "Vneck"
+1. Create a Cross Border Type. For demonstration purposes, we created a Cross Border Type of **Vneck**
+2. Create a Cross Border Class. This class will specify a destination country of CA, a Cross Border Type of **Vneck**, and an HS code of 6109900090
+3. Modify our Magento product, **V-Neck Sweater**, to have a Cross Border Type of **Vneck**
 
-After performing those steps, if we add "V-Neck Sweater" to our cart, proceed to checkout, and select a shipping address in Canada, we should now see CDIT tax displayed in the tax summary display in the cart.
-
-## Example Cross Border Class - Unit of Measure
-
-Setting up a Cross Border Class with a unit of measure is very similar to a standard Cross Border Class, which the exception of an additional modification to our product.
-
-Let's assume a customer is purchasing a Cold Brew beverage. This Cold Brew beverage, when shipped to Canada, should have an HS Code of 1701919091, and should send along a Unit amount of 500 in Grams. To achieve this, we must do the following:
-
-1. Create a product attribute calls "AvaTax Unit Amount". Assign this product attribute to the default product attribute set.
-2. Create a Cross Border Type. For demonstration purposes, we created a Cross Border Type of "Beverage"
-3. Create a Cross Border Class. This class will specify a destination country of CA, a Cross Border Type of "Beverage", an HS code of 1701919091, a Unit Name of "Gram", and a value attribute of "AvaTax Unit Amount"
-4. Modify our Magento product, "Cold Brew", to have a Cross Border Type of "Beverage", and assign a value of 500 to the AvaTax Unit Amount attribute.
-
-After performing those steps, if we add "Cold Brew" to our cart, proceed to checkout, and select a shipping address in Canada, we should now see CDIT tax displayed in the tax summary display in the cart.
+After performing those steps, if we add **V-Neck Sweater** to our cart, proceed to checkout, and select a shipping address in Canada, we should now see CDIT tax displayed in the tax summary display in the cart.
 
 # Seller is Importer of Record Override
 

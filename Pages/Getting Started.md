@@ -186,7 +186,7 @@ Before contacting support, performing the following steps to increase the extens
 - Scroll down to the **Logging Settings** section and change the following settings:
   - **Database Log Level** = Debug
   - **Database Log Detail** = Extra 
-    ![](../images/Configuration__Settings__Stores__Magento_Admin_2017-09-03_20-45-22.png)
+    [[images/Configuration__Settings__Stores__Magento_Admin_2017-09-03_20-45-22.png]]
 
 Reproduce the issue that is being experienced on the site and then retrieve the API request’s details: 
 
@@ -194,18 +194,18 @@ Reproduce the issue that is being experienced on the site and then retrieve the 
 
 - In the backend, navigate to `Stores > AvaTax Logs`
 - Locate the log entry for the SOAP call that matches the test case and click the **View** link 
-  ![](../images/AvaTax_Logs__Taxes__Stores__Magento_Admin_2017-09-03_20-48-18.png)
+  [[images/AvaTax_Logs__Taxes__Stores__Magento_Admin_2017-09-03_20-48-18.png]]
 
 Reviewing the details of the **Request** and **Result** sections can reveal errors that may not be presented on the frontend.
 
 - If you are getting no tax results, check for an error such as an expired Avalara account.
 
 - If the tax results don’t match what is expected, check the address values being sent in the request. 
-  ![](../images/2017-08-01_130753__Taxes__Stores__Magento_Admin_2017-09-03_20-52-04.png_1423792_2017-09-03_20-58-22.png)
+  [[images/2017-08-01_130753__Taxes__Stores__Magento_Admin_2017-09-03_20-52-04.png_1423792_2017-09-03_20-58-22.png]]
 
 - Also check the item(s) being sent in the request
 
-  ![](../images/2017-08-01_130753__Taxes__Stores__Magento_Admin_2017-09-03_21-01-04.png)
+  [[images/2017-08-01_130753__Taxes__Stores__Magento_Admin_2017-09-03_21-01-04.png]]
 
 _Note: If this is a production environment, be sure to change the logging settings back to the recommended values to prevent excessive logging._ 
 

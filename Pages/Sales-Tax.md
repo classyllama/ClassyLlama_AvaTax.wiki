@@ -50,29 +50,29 @@ Many merchants will not need to use Customer Usage Type. Unless you have custome
 1. In the Magento admin, go to `Stores > Customer Tax Classes`.
    1. Click the **Create New Tax Class** button.
    2. Enter a **Class Name** (can be anything you want) and select the appropriate value from the **AvaTax Customer Usage Type** dropdown.
-   3. Click "Save Tax Class"
+   3. Click **Save Tax Class**
 2. In the Magento admin, go to `Stores > Customer Groups`.
    1. Either create a new Customer Group or select an existing one.
    2. In the **Tax Class** dropdown, select your newly created Tax Class and click **Save**.
-3. In the Magento admin, go to **CUSTOMERS > All Customers**.
+3. In the Magento admin, go to *Customers > All Customers*.
    1. Edit the customer that you want to associate with the Customer Usage Type.
-   2. Click the "Account Information" tab.
-   3. Select the appropriate Customer Group from the "Group" dropdown.
-4. Now, when this customer places an order, the associated Customer Usage Type will be sent to the AvaTax API in the "CustomerUsageType" field.
+   2. Click the **Account Information** tab.
+   3. Select the appropriate Customer Group from the **Group** dropdown.
+4. Now, when this customer places an order, the associated Customer Usage Type will be sent to the AvaTax API in the **CustomerUsageType** field.
 
 If you are utilizing customer groups in a way that mixes taxable and tax exempt customers within the same group(s), then you would need to consider custom development to accommodate exempting specific customers from sales tax. A possible solution is the introduction of a plugin for the [_\ClassyLlama\AvaTax\Helper\TaxClass::getAvataxTaxCodeForCustomer_](https://github.com/classyllama/ClassyLlama_AvaTax/blob/develop/Helper/TaxClass.php) method that could read the value of a custom attribute for a customer and replace the CustomerUsageType for the customer’s assigned customer group with the appropriate value (e.g. ‘F’ = Religious/Education) to achieve tax exempt status for the lookup.
 
 # AvaTax Queue
 
-The AvaTax Queue functionality only works when **Tax Mode** is set to **Estimate Tax & Submit Transactions to AvaTax.** The following section assumes that AvaTax queueing is enabled. To view the AvaTax Queue, in the Magento admin, go to **STORES > AvaTax Queue**. 
+The AvaTax Queue functionality only works when **Tax Mode** is set to **Estimate Tax & Submit Transactions to AvaTax.** The following section assumes that AvaTax queueing is enabled. To view the AvaTax Queue, in the Magento admin, go to `Stores > AvaTax Queue`. 
 
-When invoices and credit memos are created in Magento, new records are added to the AvaTax Queue with a "pending" status. If a CRON job is properly configured, then every 5 minutes, all pending records will be submitted to AvaTax with a "Document Type" of "Sales Invoice" or "Return Invoice", depending on whether the record is a Magento invoice or credit memo (respectively). If there are errors submitting the record, Magento will attempt to resend the record for the number of times configured in the **Max Queue Retry Attempts** field. 
+When invoices and credit memos are created in Magento, new records are added to the AvaTax Queue with a **pending** status. If a CRON job is properly configured, then every 5 minutes, all pending records will be submitted to AvaTax with a **Document Type** of **Sales Invoice** or **Return Invoice**, depending on whether the record is a Magento invoice or credit memo (respectively). If there are errors submitting the record, Magento will attempt to resend the record for the number of times configured in the **Max Queue Retry Attempts** field. 
 
-If you are in a development or staging environment and don't have a CRON job setup, you can manually send queued records to AvaTax using the "Process Queue Now" button on the **STORES > AvaTax Queue** page.
+If you are in a development or staging environment and don't have a CRON job setup, you can manually send queued records to AvaTax using the **Process Queue Now** button on the `Stores > AvaTax Queue` page.
 
 ## Unbalanced Queue Items
 
-Occasionally you may see queue items with a "Queue Status" of "Complete" and a "Message" of something like "Unbalanced Response - Collected: 11.8400, AvaTax Actual: 11.86". In order to understand what an unbalanced queue item is, you need to understand the Magento/AvaTax tax calculation workflow (the example is for an invoice, but same thing applies to credit memos):
+Occasionally you may see queue items with a **Queue Status** of **Complete** and a **Message** of something like *"Unbalanced Response - Collected: 11.8400, AvaTax Actual: 11.86"*. In order to understand what an unbalanced queue item is, you need to understand the Magento/AvaTax tax calculation workflow (the example is for an invoice, but same thing applies to credit memos):
 
 - Customer goes through checkout process and provides shipping address.
 - Magento connects to AvaTax's API to retrieve tax rates.
@@ -82,18 +82,18 @@ Occasionally you may see queue items with a "Queue Status" of "Complete" and a 
 - Depending on how the order's payment method is configured, an invoice will either be created at the time of order creation or at some later point. Whenever the invoice is created, Magento will copy the tax values from the order to the invoice. In situations where multiple invoices are created per order, Magento will do the best it can of evenly splitting the tax from the order to the invoices for that order.
 - Once an invoice is created, it gets added to the AvaTax Queue and the invoice information is submitted to the AvaTax API and the tax amount for that new API request is returned to Magento.
 - Magento then compares the tax amount from the new API request to the amount of tax that Magento copied from the order. If the amounts match (most common scenario), then the queue item is set to "Complete" with no message. If the amounts don't match, the queue item is set to "Complete" and a message will be added indicating that the amounts are unbalanced. This is a screenshot of both a balanced and an unbalanced queue
-  ![](/Users/sean.templeton/Documents/Classy%20Llama/AvaTax/ClassyLlama_AvaTax.wiki/images/avatax_queue.png)
+  [[images/avatax_queue.png]]
 
 These are the most common reasons an invoice or credit memo could become unbalanced:
 
 - Multiple invoices/credit memos are created for an order and there are slight differences in how Magento copies tax from the order vs how AvaTax calculates tax for the invoice/credit memo.
 - Since tax rates and configurations can change, the tax amount of orders can also change from the time the customer checks out and when orders are invoiced.
 
-If an invoice or credit memo is unbalanced, a comment will be added to the order with the same unbalanced information that is present on the "AvaTax Queue" grid "Message" column (this is important since queue records are eventually deleted). This extension adds two tables to the Magento database (specifically the _sales_ database when using [Magento Enterprise's split database mode](http://devdocs.magento.com/guides/v2.1/config-guide/multi-master/multi-master.html)): `avatax_sales_creditmemo` and `avatax_sales_invoice` 
+If an invoice or credit memo is unbalanced, a comment will be added to the order with the same unbalanced information that is present on the **AvaTax Queue** grid **Message** column (this is important since queue records are eventually deleted). This extension adds two tables to the Magento database (specifically the _sales_ database when using [Magento Enterprise's split database mode](http://devdocs.magento.com/guides/v2.1/config-guide/multi-master/multi-master.html)): `avatax_sales_creditmemo` and `avatax_sales_invoice` 
 
 For reference, here is a screenshot of the `avatax_sales_invoice` table with some example entries:  
 
-![](/Users/sean.templeton/Documents/Classy%20Llama/AvaTax/ClassyLlama_AvaTax.wiki/images/avatax_sales_invoice.png)
+[[images/avatax_sales_invoice.png]]
 
 These tables are not used for anything, but if you need to generate custom reports on unbalanced amounts, you can use these fields within each:
 
@@ -109,17 +109,17 @@ Note: Prior to version 0.4.0 of this extension, two fields (avatax\_is\_unbalanc
 
 The logging functionality built into this extension is for debugging purposes. If you are experiencing issues with this extension, you can review the logs to see if they provide any details about the issues you are experiencing. 
 
-This extension can log information in two locations: In files (in the var/log/ directory) and/or in the database (in **STORES > AvaTax Logs**), depending on the logging settings you have configured in **STORES > Settings > Configuration > SALES > Tax > AvaTax Settings > Logging Settings**.
+This extension can log information in two locations: In files (in the var/log/ directory) and/or in the database (in `Stores > AvaTax Logs`), depending on the logging settings you have configured in `Stores > Settings > Configuration > Sales > Tax > AvaTax Settings > Logging Settings`.
 
 # VAT Tax
 
-AvaTax supports calculating VAT tax, assuming you have AvaTax with Global Calculation. If a customer places an order in a jurisdiction with VAT taxing, then this extension will calculate the appropriate amount of tax to charge. However this extension only calculates tax once a customer has provided their postal code, either via the "Estimate Shipping and Tax" section on the cart or by providing their shipping address in the checkout process. Since many VAT taxing jurisdictions require that VAT tax must be displayed anywhere product prices are displayed, you must use Magento's native tax calculation to handle tax calculation in the catalog (product listing, product detail, search, etc) and then AvaTax will take over the calculation once the customer has provided a postal code. 
+AvaTax supports calculating VAT tax, assuming you have AvaTax with Global Calculation. If a customer places an order in a jurisdiction with VAT taxing, then this extension will calculate the appropriate amount of tax to charge. However this extension only calculates tax once a customer has provided their postal code, either via the **Estimate Shipping and Tax** section on the cart or by providing their shipping address in the checkout process. Since many VAT taxing jurisdictions require that VAT tax must be displayed anywhere product prices are displayed, you must use Magento's native tax calculation to handle tax calculation in the catalog (product listing, product detail, search, etc) and then AvaTax will take over the calculation once the customer has provided a postal code. 
 
 If you need to display product prices including VAT tax, you should follow the steps in the [Magento documentation](http://docs.magento.com/m2/ce/user_guide/tax/vat-validation-configure.html) to configure your site to charge VAT tax. Once you have done that, Magento's native tax calculation will be used until the user has provided a postal code, at which point AvaTax will be used to determine VAT tax calculation.
 
 # Magento Order and Invoice Numbers
 
-If you're using AvaTax with a "Tax Mode" of "Estimate Tax & Submit Transactions to AvaTax", when Invoices or Credit Memos get sent to AvaTax, the Invoice/Credit Memo number will be sent in the "Purchase Order No" field and the Magento Order Number will get sent in the "Reference Code" field. See this screenshot of the AvaTax interface for an example of where to find these numbers: 
+If you're using AvaTax with a **Tax Mode** of **Estimate Tax & Submit Transactions to AvaTax**, when Invoices or Credit Memos get sent to AvaTax, the Invoice/Credit Memo number will be sent in the **Purchase Order No** field and the Magento Order Number will get sent in the **Reference Code** field. See this screenshot of the AvaTax interface for an example of where to find these numbers: 
 
-![](../images/avatax_sales_numbers.png)
+[[images/avatax_sales_numbers.png]]
 
