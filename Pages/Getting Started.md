@@ -5,8 +5,8 @@
   * [Prerequisites](#prerequisites)
   * [Supported Magento Versions](#supported-magento-versions)
   * [Installation](#installation)
-    + [Composer](#composer)
-    + [Copying files](#copying-files)
+    + [Install via Composer](#install-via-composer)
+    + [Install by Copying Files](#install-by-copying-files)
   * [Configuration](#configuration)
   * [Important Notes](#important-notes)
 - [Common Problems](#common-problems)
@@ -38,6 +38,8 @@ Refer to [README](https://github.com/classyllama/ClassyLlama_AvaTax#magento-vers
 
 ### Install via Composer
 
+This is the recommended installation method as it allows you to easily update the extension in the future.
+
 **Important:** Installation must be performed by an experienced Magento developer and these instructions assume that is the case. Installation support can only be provided to developers.
 
 1. Run these commands in your root Magento installation directory (this extension is [registered on Packagist](https://packagist.org/packages/classyllama/module-avatax)):
@@ -51,7 +53,9 @@ Refer to [README](https://github.com/classyllama/ClassyLlama_AvaTax#magento-vers
 
 2. If you are deploying the extension to a production environment, follow the [devdocs.magento.com deployment instructions](http://devdocs.magento.com/guides/v2.0/howdoi/deploy/deploy-to-prod.html#deploy-prod)
 
-### Install by Copying files
+### Install by Copying Files
+
+Only use this installation method if you're unable to use Composer. The installation method above is the preferred method.
 
 **Important:** Installation must be performed by an experienced Magento developer and these instructions assume that is the case. Installation support can only be provided to developers.
 
