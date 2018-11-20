@@ -36,7 +36,7 @@ Refer to [README](https://github.com/classyllama/ClassyLlama_AvaTax#magento-vers
 
 ##  Installation
 
-### Composer
+### Install via Composer
 
 **Important:** Installation must be performed by an experienced Magento developer and these instructions assume that is the case. Installation support can only be provided to developers.
 
@@ -51,7 +51,7 @@ Refer to [README](https://github.com/classyllama/ClassyLlama_AvaTax#magento-vers
 
 2. If you are deploying the extension to a production environment, follow the [devdocs.magento.com deployment instructions](http://devdocs.magento.com/guides/v2.0/howdoi/deploy/deploy-to-prod.html#deploy-prod)
 
-### Copying files
+### Install by Copying files
 
 **Important:** Installation must be performed by an experienced Magento developer and these instructions assume that is the case. Installation support can only be provided to developers.
 
