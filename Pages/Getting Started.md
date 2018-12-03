@@ -36,22 +36,37 @@ Refer to [README](https://github.com/classyllama/ClassyLlama_AvaTax#magento-vers
 
 ##  Installation
 
+>  Please note, that installing the 2.x.x releases of AvaTax will remove all your config settings for any 1.x.x version you currently have installed. Please go through the configuration steps again if this is not a fresh install of AvaTax.
+
 ### Install via Composer
 
 This is the recommended installation method as it allows you to easily update the extension in the future.
 
 **Important:** Installation must be performed by an experienced Magento developer and these instructions assume that is the case. Installation support can only be provided to developers.
 
-1. Run these commands in your root Magento installation directory (this extension is [registered on Packagist](https://packagist.org/packages/classyllama/module-avatax)):
+1. Require the desired version of AvaTax (this extension is [registered on Packagist](https://packagist.org/packages/classyllama/module-avatax)):
+
+   1. 2.x.x Release Candidate: 
+
+      ```
+      composer require classyllama/module-avatax:2.0.0-RC1
+      ```
+
+   2. 1.4.x Stable
+
+      ```
+      composer require classyllama/module-avatax
+      ```
+
+2. Setup the AvaTax module in magento
 
    ```bash
-   composer require classyllama/module-avatax
    bin/magento module:enable --clear-static-content ClassyLlama_AvaTax
    bin/magento setup:upgrade
    bin/magento cache:flush
    ```
 
-2. If you are deploying the extension to a production environment, follow the [devdocs.magento.com deployment instructions](http://devdocs.magento.com/guides/v2.0/howdoi/deploy/deploy-to-prod.html#deploy-prod)
+3. If you are deploying the extension to a production environment, follow the [devdocs.magento.com deployment instructions](http://devdocs.magento.com/guides/v2.0/howdoi/deploy/deploy-to-prod.html#deploy-prod)
 
 ### Install by Copying Files
 
@@ -92,7 +107,7 @@ Only use this installation method if you're unable to use Composer. The installa
   - Customs, Duty & Import Tax (CDIT)
   - Document Management (Tax Exemptions)
 
-1. In the Magento admin, go to `Stores > Settings > Configuration > Sales > Shipping Settings`. Click on the **Origin** section. Enter the address that will be used as the origin or **Shipped From** location in AvaTax's tax calculation.
+1. In the Magento admin, go to `Stores > Settings > Configuration > Sales > Shipping Settings`. Click on the **Origin** section. Enter the address that will be used as the origin or **Shipped From** location in AvaTax's tax calculation. **It is *required*** that you specify a postal code in the origin address, no matter what country is specified. Otherwise you will get errors in checkout and when saving customers.
 2. In the Magento admin, go to `Stores > Settings > Configuration > Sales > Tax`. Click on the **AvaTax Settings** section.
 3. Review each of the options in this section and input the appropriate value. This is [a screenshot of the configuration options.](https://raw.githubusercontent.com/wiki/classyllama/ClassyLlama_AvaTax/Pages/images/configuration_screenshot_1.1.0.png)
 4. The comment text underneath each of the options in this section should explain the purpose of the setting, but here are some notes about some of the settings:
@@ -107,6 +122,7 @@ Only use this installation method if you're unable to use Composer. The installa
 - Default tax reporting in Magento displays tax collected by each tax rule you created in the system. However, when using AvaTax, Magento tax rules are not used; instead, tax rules and calculations are configured within AvaTax. Because of this, Magento's tax report will (correctly) show that there are no Magento tax rules collecting tax. A full tax report suite is available within your AvaTax dashboard.
 - If you've customized checkout at all, it is your responsibility to confirm the continued functionality of Address Validation.
 - AvaTax will only accept an invoice ID and credit memo ID once per store. Thus if you're testing in environments that are capable of duplicating those values, be careful to increment those values in Magento or create new test stores in AvaTax.
+- Every time you save a customer in Magento, Magento will reach out and attempt to update that customer's data in AvaTax. If the customer doesn't exist, the module just ignores the error and will try again the next time you save the customer in Magento. This happens on customer save within the admin, as well as on the front end.
 
 # Common Problems
 
@@ -123,6 +139,8 @@ Solution: You'll need to install the PHP SoapClient library, per the [prerequisi
 # Known Issues
 
 - Gift Wrapping and Multi-Address Checkout - If a customer checks out using the multi address checkout, uses multiple ship-to addresses, and adds gift wrapping to any of the items, once the customer places the order, the **totals** section for each of the resulting orders will contain the gift wrapping price, regardless of whether that order contains gift wrapping.
+- Unit of Measure HS Codes are currently in development within AvaTax's API, therefore the API around Unit of Measure is unstable. For this reason, this module currently does not support any HS Codes that require a Unit of Measure. Avoid using HS Codes with Unit of Measure as they will break checkout.
+- If a user proceeds to the 2nd step of checkout (chooses a shipping address and shipping method), then returns to the cart, the cart tax estimator will send 2 requests to the AvaTax API for tax information. It is also possible during these 2 calculations, that no shipping information will be provided, therefore the estimator can show that there is no cost for shipping. If you proceed to checkout, on the 2nd step of checkout the tax calculations, including shipping, will be accurate.
 
 # Release Notes
 
